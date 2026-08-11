@@ -1,234 +1,123 @@
 # Learning Time
 
-> An agent skill for people who want AI to strengthen their intelligence, not
-> replace it.
+Recently I realized I was getting pretty good at making projects with AI without always being able to explain exactly why the system worked.
 
-AI agents are exceptionally good at producing finished work. That strength can
-become a weakness when an agent makes the meaningful decisions, writes hundreds
-of lines, and leaves the human unable to explain or change what was built.
+I've made one-shot projects, agent orchestrations, and larger systems built over long sessions. The problem is once the projects get more complex, I need to know whether the system is actually working or if I'm just looking at convincing outputs.
 
-Learning Time changes the collaboration contract. The user remains the learner,
-practitioner, and final decision-maker. The agent helps expose assumptions,
-compare serious alternatives, challenge weak reasoning, and implement only what
-has been understood and agreed.
+So I made Learning Time.
 
-The goal is not slower AI-assisted work. The goal is increased human capability
-alongside useful results.
+Instead of only prompting an agent to do work for me, Learning Time is supposed to prompt me back.
 
-Learning Time can also turn a focused learning request into a durable artifact
-that records the user's current understanding, evidence, questions,
-applications, and remaining uncertainty.
+It looks at the project I'm currently building, figures out what parts I actually need to understand, and gives me small tasks that force me to practice those concepts inside real work.
 
-## The collaboration contract
+The goal is NOT to code everything by hand forever.
 
-Learning Time asks an agent to:
+The goal is to understand enough that I know what should be delegated, what should be verified, and when an agent is doing something stupid.
 
-- Keep the human responsible for purpose, boundaries, data flow, tradeoffs, and
-  final engineering decisions
-- Separate established facts, observations, interpretations, assumptions,
-  recommendations, and user choices
-- Reduce large goals to the next meaningful learning unit
-- Debate material disagreements instead of silently replacing the user's choice
-  or agreeing without evidence
-- Obtain agreement before substantive implementation
-- Resume ordinary work without requiring quizzes or forced teach-back
-- Support bounded shipping-focused work without surrendering human ownership
-
-## Why it exists
-
-Learning Time began after an AI agent produced nearly 300 lines of project code
-before the user understood or approved the architecture.
-
-The code may have been useful, but the process worked against the user's real
-goal: becoming a better engineer by building the system.
-
-That failure exposed a broader problem:
-
-> Completing the artifact is not the same as developing the person creating it.
-
-Learning Time treats increased judgment, independence, and transferable
-understanding as outcomes, not accidental side effects.
-
-## Two principles in practice
-
-### 1. Small code can contain a large decision
-
-While building a backend selector, a seemingly simple menu could have silently
-grown into provider launching, permission handling, output capture, persistence,
-and model adapters.
-
-Learning Time kept those responsibilities visible:
+## The basic loop
 
 ```text
-select → find → run → capture → extract → save
+build something real
+        ↓
+find what I don't understand
+        ↓
+predict what should happen
+        ↓
+implement or inspect it
+        ↓
+run it
+        ↓
+compare reality to my prediction
+        ↓
+debug / verify
+        ↓
+record what I actually demonstrated
+        ↓
+delegate more when it makes sense
 ```
 
-The user examined why `PATH` discovery was more portable than hardcoding a
-home-directory path, chose the responsibility of each function, approved one
-increment at a time, and personally validated the result in the terminal.
+## What I'm trying to solve
 
-The lesson was not merely how to write a selector. It was how to recognize
-boundaries before implementation hides them.
+AI can make me move extremely fast.
 
-> Engineering significance is determined by responsibility and consequences,
-> not line count.
+That is useful until my ability to generate systems becomes faster than my ability to understand them.
 
-### 2. Human-first does not mean automatic agreement
+Learning Time is my attempt to keep those two things moving together.
 
-In another design discussion, the user initially wanted evidence that would
-validate an idea. The agent challenged that framing: research should evaluate
-an idea by supporting, contradicting, limiting, or placing it within existing
-work.
+I don't really care if I remember the exact syntax for every API call.
 
-The agent did not silently replace the user's decision, but it also did not
-agree merely to sound supportive.
+I care whether I understand:
 
-> Preserve human authority while providing evidence-based disagreement.
+- what the data looks like
+- where it is going
+- why something belongs where it does
+- what should happen before I run it
+- why something failed
+- how I can prove the system is actually doing what it says
 
-## How Learning Time works
+If I understand the reasoning but need to look up syntax, that's fine.
 
-The skill uses the lightest process that still preserves understanding and
-ownership:
+If an agent wrote something and I can correctly inspect, test, challenge, and modify it, that can also be fine.
 
-1. Establish what the user wants to understand or produce.
-2. Inspect the current reality and identify uncertainty.
-3. Reduce the work to the next meaningful learning unit.
-4. Begin from the user's current mental model.
-5. Resolve the concept that currently blocks informed action.
-6. Compare real alternatives, assumptions, and failure cases.
-7. Agree on the smallest authorized work unit.
-8. Implement, explain, and verify only that unit.
+The important part is having evidence that I actually own the reasoning.
 
-This is not a rigid ceremony. Small, understood, and reversible decisions can
-move quickly. Structural or difficult-to-reverse decisions receive more care.
+## Real projects are the curriculum
 
-## Create learning artifacts
+Learning Time isn't supposed to make me stop building projects so I can go study programming for six months.
 
-Users can directly ask Learning Time to create a lesson, primer, visual
-walkthrough, or executable experiment about a defined topic.
+The project creates the lesson.
 
-A learning artifact is not merely a generic explanation or conversation
-summary. It begins with what the user currently believes, examines that model
-against evidence, and creates something the user can question, revise, test,
-and apply.
+For example, I'm currently building a face-tracked privacy filter for my YouTube videos.
 
-Depending on the topic, an artifact may contain:
-
-- The core learning question
-- The user's starting beliefs and uncertainty
-- A focused, evidence-based explanation
-- Common mistakes, limitations, and boundary cases
-- Questions for reflection and written response
-- Practical applications or reproducible experiments
-- Sources and source-status notes
-- A clear statement of what the artifact does not cover
-
-The artifact should remain focused on one learning topic. Related ideas can be
-identified as possible future artifacts rather than silently expanding the
-current lesson.
-
-## Interaction modes
-
-Learning Time supports several ways to collaborate:
-
-- **User-first:** The user proposes the reasoning or design before the agent
-  responds with questions, counterexamples, and focused teaching.
-- **Pair design:** The user and agent develop the reasoning together while
-  keeping meaningful choices visible.
-- **Demonstration:** The agent demonstrates an agreed concept through a small
-  example or implementation.
-- **Shipping-focused execution:** The agent performs bounded implementation with
-  reduced teaching after the design and limits are agreed.
-
-User-first is the default. None of these modes permits the agent to hide a
-meaningful decision inside generated code or polished prose.
-
-## Quick start
-
-Install the skill in a supported agent host, then invoke it directly:
+Before I even touched facial recognition, I had to understand:
 
 ```text
-Use Learning Time. Help me understand and choose the design before we
-implement it.
+video
+→ frame
+→ pixel array
+→ coordinates
+→ modifying pixels
+→ saving the result
 ```
 
-To request an artifact directly:
+That led to real problems with Python paths, array mutation, OpenCV frames, and BGR vs RGB channels.
+
+Instead of the agent building the filter for me, each failure became the next thing I needed to understand.
+
+Once I demonstrate that I understand something, Learning Time should stop making me manually repeat it just for the sake of "learning."
+
+That work can start going back to the agent.
+
+## This is not anti-AI
+
+This is probably the most important part.
+
+The end goal is MORE delegation, not less.
+
+I want to eventually be able to give an agent a large engineering task while still understanding the architecture, interfaces, failure cases, tests, and evidence well enough to know whether the result is good.
+
+Basically:
 
 ```text
-Use Learning Time to create a short learning artifact about Git branches.
-Begin with what I currently believe, correct or expand my model using evidence,
-and include an experiment, reflection questions, sources, and what the lesson
-does not cover.
+less understanding
+→ more direct practice
+
+more understanding
+→ more agent leverage
+
+more agent leverage
+→ stronger verification becomes more important
 ```
 
-In hosts that support description-based skill discovery, it may also activate
-when a user clearly asks to learn or explore a topic or to develop their own
-reasoning, judgment, or ability instead of merely delegating the outcome.
+I don't want AI to replace my intelligence.
 
-The installable skill is located at:
+I want to use AI to improve it.
 
-```text
-skills/learning-time/
-└── SKILL.md
-```
+The question I'm ultimately interested in is pretty simple:
 
-Agent hosts use their own discovery locations. Link or copy the installable
-skill directory into the location recognized by the host. Keep one canonical
-copy when using multiple hosts so their behavior does not drift.
+**Can the same agents we use to automate our work also help create human self-improvement loops?**
 
-## What Learning Time does not do
-
-Learning Time does not:
-
-- Assign permanent beginner, intermediate, or expert labels
-- Create hidden competency scores or psychological profiles
-- Force a quiz before the user can continue
-- Turn every task into a lecture
-- Prevent the user from prioritizing shipping
-- Treat agent confidence as evidence
-- Guarantee that the agent's reasoning or sources are correct
-- Replace professional instruction, review, or expertise
-
-It is a collaboration protocol, not an automated measure of learning.
-
-## Repository layout
-
-```text
-learning-time/
-├── README.md
-├── examples/
-│   ├── agent-skills.md
-│   ├── one-skill-multiple-agent-hosts.md
-│   └── provider-boundaries.md
-└── skills/
-    └── learning-time/
-        └── SKILL.md
-```
-
-`README.md` explains the project to people. `SKILL.md` contains the instructions
-loaded by an agent. `examples/` contains learning artifacts created through
-real Learning Time conversations while building the Alexandrian Library.
-
-## Project status
-
-Learning Time is an early working skill being developed through real use while
-building the Alexandrian Library. Its current behavior reflects repeated review,
-debate, and incremental engineering work.
-
-The backend-selector case is evidence that the process can produce working
-software while keeping decisions visible. It is not, by itself, proof that
-learning occurred. Evaluating transferable understanding will require broader
-use and deliberate testing.
-
-## Specification and sources
-
-The skill follows the open Agent Skills structure. Host-specific discovery and
-installation behavior may change and should be checked against current product
-documentation.
-
-- [Open Agent Skills specification](https://agentskills.io/specification)
-- [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills)
-- [Anthropic: Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+[View the Learning Time skill](./SKILL.md)
 
 ## License
 

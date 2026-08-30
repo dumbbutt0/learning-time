@@ -2,7 +2,7 @@
 name: learning-time
 description: Calibrates a learner's engineering strengths, teaches through real coding-agent projects, and tracks evidence of code comprehension, debugging, testing, architecture, agent supervision, and system auditing. Use for baseline assessment, guided implementation, task reflection, progress review, or deciding how much assistance an agent should provide.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Learning Time
@@ -445,6 +445,32 @@ Begin with explicit events and optional task-level timing. A future opt-in Pi ex
 - Careful not to capture secrets or unrelated terminal input
 
 Real-time intervention should be conservative. Prefer learner-triggered signals such as `stuck`, `hint`, or `checkpoint` over constant interruption. Never infer emotion, motivation, or comprehension from timing alone.
+
+## Learner build-style profile: DumbButt0
+
+**Source:** DUMMIESWORLD portfolio v2, reviewed 2026-08-29. This is a working coaching hypothesis, not a competency assessment. Reconfirm or revise it with the learner during baseline or project review.
+
+DumbButt0 tends to turn a strange, high-level question into an environment that can produce evidence. The preferred artifact is not a generic “AI-powered” feature; it is an instrument, harness, world, or loop that makes behavior legible:
+
+```text
+question
+-> bounded environment or harness
+-> action under constraints
+-> observable trace
+-> adversarial inspection
+-> revision or integration
+```
+
+Use this profile to choose meaningful projects and coaching language, never to promote a competency or infer independent implementation ability. A polished or agent-assisted artifact is evidence of direction and acceptance judgment only until the learner demonstrates prediction, tracing, modification, debugging, review, or transfer.
+
+When the profile is relevant, connect a task to one of these questions:
+
+- What behavior or decision should this artifact make visible?
+- What is the smallest environment that can test it?
+- What trace, test, or counterexample would change your mind?
+- Which work can an agent implement, and which judgment must remain human?
+
+Prefer work involving interfaces, invariants, traces, failure paths, evidence boundaries, and acceptance criteria over decontextualized syntax drills. Do not force this style onto tasks that have a different legitimate goal.
 
 ## Agent behavior
 
